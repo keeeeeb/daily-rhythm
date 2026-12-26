@@ -2,14 +2,18 @@
 
 A habit tracker and daily journal built as a Notion custom block. Check off a day, log a quantity, or open a dated Notion page to write. The app stores your data in two databases in **your own workspace**.
 
+[Copy the setup prompt](PROMPT.md) · [See screenshots](#screenshots) · [Database setup](#database-setup)
+
+![Daily Rhythm in dark mode with the journal, check-ins, reading bars and water trend](screenshots/dark.png)
+
 ## Install with Notion AI
 
 1. On a private Notion page, start a new custom block. You need access to Notion Workers and custom blocks.
-2. Copy this repository’s GitHub URL into the prompt below. If your agent cannot fetch GitHub, use **Code → Download ZIP**, attach the ZIP, and replace the URL with “the attached ZIP”.
+2. Copy the prompt below as written. If your agent cannot fetch GitHub, use **Code → Download ZIP**, attach the ZIP, and replace the URL with “the attached ZIP”.
 3. Paste the prompt into the block setup chat. Keep the target block mention that Notion adds.
 
 ```text
-Install Daily Rhythm from [PASTE GITHUB REPOSITORY URL HERE] as a working Notion custom block in my workspace. Use the supplied target block. If there is no target, ask me where to put it before deploying.
+Install Daily Rhythm from https://github.com/keeeeeb/daily-rhythm as a working Notion custom block in my workspace. Use the supplied target block. If there is no target, ask me where to put it before deploying.
 
 Check Workers and custom block availability and follow the current Notion SDK setup instructions. Inspect the source before running it. Use the actual React UI, styles, icons, mascot, and Worker manifest from the repo. Do not replace the app with a table, embed, or mockup. If you cannot access the source, ask me for the ZIP.
 
@@ -19,6 +23,29 @@ Seed only the five starter habits in the README, with empty history. Keep Journa
 
 Run type checks and preview both layouts at phone and desktop widths. Deploy, place the block in the requested target, and verify both bindings and privacy. Test check-in and undo, counters, long-press icon reordering, and opening the same journal date twice. Use only disposable records for write tests. Report what you actually verified, anything still requiring my action, and link the block and both databases.
 ```
+
+## Screenshots
+
+Local previews with illustrative data. Your installation starts with empty check-in history.
+
+| Light mode | Insights |
+| --- | --- |
+| ![Habit cards](screenshots/light.png) | ![30-day progress by habit](screenshots/insights.png) |
+
+| Mobile list | Habit editor |
+| --- | --- |
+| ![Compact weekly view](screenshots/mobile.png) | ![Edit a habit, search icons and choose a color](screenshots/editor.png) |
+
+## Database setup
+
+Use **two separate Notion databases**. The binding keys are case-sensitive. Bind the data sources, not the parent page or view IDs. Verify the installed block can read both databases, add pages to both, and update Habits. The app opens Journal pages in Notion for you to edit directly.
+
+| Binding | Title | Text | Number | Checkbox | Date |
+| --- | --- | --- | --- | --- | --- |
+| `habits` | Name | Color, Chart, Description, History, Icon, Unit | Goal, Position | Hidden | — |
+| `journal` | Name | — | — | — | Day (date only) |
+
+For a manual deployment, check `ntn workers availability --json`, run the development checks below, then `ntn workers deploy --name daily-rhythm --json` on first deploy. Place the custom block with `ntn workers customblocks make --key dailyPractice --target <target-block-id> --json`. Use the returned definition’s settings to connect the two data sources. For updates, keep your local Worker link and use `ntn workers deploy --json` without creating another instance.
 
 ## Starter habits
 
