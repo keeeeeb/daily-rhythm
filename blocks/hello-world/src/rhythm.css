@@ -1,0 +1,897 @@
+.surface {
+  --canvas: #faf9f5;
+  --panel: #fffefa;
+  --fg: #201f29;
+  --dim: #62606d;
+  --brand: #5945d7;
+  --brandText: #fff;
+  --rule: #201f291a;
+  background: var(--canvas);
+  color: var(--fg);
+}
+.surface[data-display-mode="dark"] {
+  --canvas: #111116;
+  --panel: #1b1b23;
+  --fg: #faf9ff;
+  --dim: #b6b4c0;
+  --brand: #aba1ff;
+  --brandText: #171324;
+  --rule: #ffffff20;
+}
+.surface main {
+  --text: var(--fg);
+  --muted: var(--dim);
+  --edge: var(--rule);
+  --soft: color-mix(in srgb, var(--fg) 6%, var(--canvas));
+  max-width: 1152px;
+  padding: clamp(18px, 3.2vw, 42px) clamp(16px, 4vw, 48px) 56px;
+  font-family:
+    ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif;
+}
+.brand,
+.modeBar,
+.modes,
+.segments,
+.report header,
+.records span:first-child,
+.iconPreview,
+.clear {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 14px;
+}
+.brand img {
+  width: clamp(94px, 12vw, 138px);
+  height: auto;
+  object-fit: contain;
+}
+.mast h1 {
+  font-size: clamp(36px, 5vw, 55px);
+  line-height: 1.1;
+  letter-spacing: -0.065em;
+  font-weight: 820;
+}
+.mast h1 span {
+  color: var(--brand);
+}
+.stamp {
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: var(--dim);
+  font-weight: 550;
+  margin-bottom: 3px;
+}
+.actions {
+  gap: 8px;
+}
+.actions button:not(.primary) {
+  width: 40px;
+  height: 40px;
+}
+.surface button.primary {
+  background: var(--brand);
+  color: var(--brandText);
+  font-weight: 650;
+}
+.mast .primary {
+  height: 42px;
+  padding-inline: 18px;
+}
+.modeBar {
+  justify-content: space-between;
+  margin: 24px 0 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 10px;
+}
+.modes {
+  gap: 22px;
+}
+.modes button {
+  font-weight: 650;
+  font-size: 16px;
+  color: var(--dim);
+  gap: 8px;
+  position: relative;
+  padding: 6px 2px;
+}
+.modes button[aria-pressed="true"] {
+  color: var(--brand);
+}
+.modes button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.switcher,
+.report nav {
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 12px;
+}
+.switcher button,
+.report nav button {
+  border-radius: 9px;
+  height: 32px;
+  padding: 0 13px;
+  color: var(--dim);
+}
+.switcher .active,
+.report nav .active {
+  background: var(--panel);
+  box-shadow: 0 1px 4px var(--rule);
+  color: var(--fg);
+}
+.summary {
+  padding: 18px 0;
+  justify-content: flex-start;
+  gap: 16px;
+}
+.summaryText span {
+  font-size: 14px;
+}
+.summaryText strong {
+  display: inline;
+  font-size: 15px;
+  color: var(--text);
+}
+.segments {
+  gap: 4px;
+  flex: 1;
+  max-width: 240px;
+}
+.segments i {
+  height: 9px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--edge);
+}
+.segments .fill {
+  background: var(--accent);
+}
+.filter {
+  margin-left: auto;
+  color: var(--dim);
+  font-weight: 550;
+  font-size: 14px;
+}
+.filter[aria-pressed="true"] {
+  color: var(--brand);
+  background: var(--soft);
+}
+.clear {
+  padding: 42px;
+  gap: 12px;
+  justify-content: center;
+}
+.cards {
+  gap: 16px;
+}
+.surface article,
+.surface[data-display-mode="dark"] article {
+  --tone: color-mix(in srgb, var(--accent) 60%, var(--fg));
+  --wash: color-mix(in srgb, var(--accent) 15%, var(--panel));
+  background: var(--wash);
+  border: 0;
+  border-radius: 23px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.surface[data-display-mode="dark"] article {
+  --tone: var(--accent);
+  --wash: color-mix(in srgb, var(--accent) 6%, var(--panel));
+}
+.surface .cards article {
+  padding: 19px 20px 15px;
+}
+.cards .top {
+  min-height: 48px;
+}
+.surface .name b {
+  background: color-mix(in srgb, var(--accent) 24%, var(--panel));
+  color: var(--tone);
+  border-radius: 15px;
+}
+.surface .cards .name b {
+  width: 46px;
+  height: 46px;
+}
+.name strong {
+  font-size: 18px;
+  font-weight: 730;
+  letter-spacing: -0.035em;
+}
+.name small,
+.subline {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fg) 74%, var(--wash));
+  margin-top: 3px;
+}
+.subline {
+  display: block;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cards .name div,
+.rows .name div {
+  overflow: hidden;
+}
+.top > button:not(.name, .action) {
+  color: var(--tone);
+}
+.surface .circle {
+  background: color-mix(in srgb, var(--panel) 65%, transparent);
+  color: var(--tone) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+}
+.surface .circle:not(.checked) svg {
+  opacity: 0.6;
+}
+.surface .circle.checked {
+  background: var(--accent);
+  color: var(--brandText) !important;
+}
+.surface .action:not(.circle),
+.stepper {
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  color: var(--tone);
+  border-radius: 14px;
+}
+.stepper button:not(.amount) {
+  border-radius: 11px;
+  background: var(--wash);
+}
+.stepper button:last-child {
+  background: var(--accent);
+  color: var(--brandText);
+}
+.cards .chart:not(.week) {
+  height: 104px;
+  margin-top: 16px;
+}
+.surface article .map {
+  gap: 3px;
+}
+.surface .map button,
+.surface .week button {
+  border-radius: 3.5px;
+}
+.surface .chart.map button:not(.hit),
+.surface .chart.week button:not(.hit),
+.surface .chart.weeks button:not(.hit),
+.surface .bars button {
+  background: color-mix(in srgb, var(--ink) 13%, var(--wash));
+}
+.surface[data-display-mode="dark"] .chart:not(.line) button:not(.hit),
+.surface[data-display-mode="dark"] .chart.bars button.hit {
+  background: color-mix(in srgb, var(--accent) 12%, var(--wash));
+}
+.surface .weeks button.hit {
+  background: var(--ink);
+  color: white;
+}
+.surface .weeks button {
+  font-size: 12px;
+  font-weight: 620;
+  border-radius: 7px;
+}
+.surface .chart.bars {
+  gap: 8px;
+}
+.surface .chart.bars button,
+.surface .chart.bars i {
+  border-radius: 30px;
+}
+.surface .bars button:not(.hit) i {
+  opacity: 0.78;
+}
+.cards footer {
+  margin-top: 10px;
+  color: color-mix(in srgb, var(--fg) 70%, var(--wash));
+  font-weight: 530;
+  font-size: 11px;
+}
+.surface .rows article {
+  border-radius: 17px;
+}
+.surface .rows .circle {
+  margin-left: 0;
+}
+.rows .week {
+  gap: 5px;
+}
+.surface .rows .name b {
+  border-radius: 12px;
+}
+.surface .rows .name strong {
+  font-size: 16px;
+}
+.report {
+  padding-top: 24px;
+}
+.report header {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.report p,
+.report header span {
+  color: var(--dim);
+  margin: 6px 0 0;
+}
+.report h2 {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.towers {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 22px 8px 18px;
+  background: var(--panel);
+  border-radius: 24px;
+  margin: 16px 0 28px;
+  border: 1px solid var(--rule);
+}
+.towers button {
+  flex: 1;
+  min-width: 105px;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 15px;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.towers strong {
+  font-size: 23px;
+  letter-spacing: -0.05em;
+}
+.towers svg,
+.records svg {
+  color: var(--accent);
+}
+.track {
+  height: 175px;
+  width: clamp(54px, 7vw, 84px);
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 5px,
+      color-mix(in srgb, var(--accent) 18%, transparent) 5px 6px
+    ),
+    color-mix(in srgb, var(--accent) 8%, var(--panel));
+  border-radius: 42px;
+  overflow: hidden;
+}
+.track i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 42px;
+  background: var(--accent);
+  transform-origin: bottom;
+}
+.records {
+  margin-top: 12px;
+}
+.records > button,
+.records > div {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 2.4fr) repeat(3, 1fr);
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  gap: 6px;
+}
+.records > div {
+  color: var(--dim);
+  font-size: 13px;
+}
+.records span:first-child {
+  text-align: left;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.records button {
+  font-size: 15px;
+  font-weight: 600;
+}
+.surface dialog {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 26px;
+  max-height: 94vh;
+}
+.surface dialog h2 {
+  letter-spacing: -0.045em;
+  font-size: 22px;
+}
+.habStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.habStats div {
+  padding: 12px 4px;
+  text-align: center;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+  border-radius: 14px;
+}
+.habStats strong {
+  font-size: 24px;
+}
+.cal button.primary {
+  background: var(--accent);
+  color: var(--brandText);
+}
+.iconPreview {
+  gap: 14px;
+  overflow-wrap: anywhere;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 17%, var(--panel));
+}
+.iconPreview b {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: var(--accent);
+  color: var(--brandText);
+  border-radius: 16px;
+  flex: none;
+}
+.iconPreview strong {
+  font-size: 19px;
+}
+.editor .options {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+.editor .options button {
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 1;
+  min-height: 0;
+}
+.editor .options [aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.editor header {
+  position: sticky;
+  bottom: -24px;
+  padding: 14px 0 20px;
+  background: var(--panel);
+  margin-bottom: -24px;
+}
+.editor header button.primary {
+  flex: 1;
+  padding: 12px;
+}
+.surface[data-display-mode="dark"] dialog {
+  background: var(--panel);
+}
+@media (max-width: 990px) {
+  .surface .cards article {
+    padding: 16px;
+  }
+  .surface .cards .name b {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+  }
+  .cards .name strong {
+    font-size: 16px;
+  }
+  .cards .metrics {
+    font-size: 11px;
+  }
+}
+@media (max-width: 860px) {
+  .surface .cards {
+    grid-template-columns: 1fr;
+  }
+  .cards .chart:not(.week) {
+    height: clamp(96px, 19vw, 134px);
+  }
+  .surface .rows .name strong {
+    font-size: 15px;
+  }
+  .surface .rows article {
+    padding: 12px;
+  }
+  .towers {
+    gap: 2px;
+  }
+  .towers button {
+    min-width: 84px;
+    font-size: 12px;
+  }
+  .rows .subline {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .surface main {
+    padding: 20px 14px 40px;
+  }
+  .mast {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand img {
+    width: 76px;
+  }
+  .brand h1 {
+    font-size: clamp(23px, 6.6vw, 34px);
+  }
+  .stamp {
+    font-size: 11px;
+  }
+  .actions {
+    gap: 2px;
+  }
+  .mast button.primary {
+    font-size: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    gap: 0;
+  }
+  .mast button.primary svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+  }
+  .actions button:not(.primary) {
+    background: transparent;
+    width: 31px;
+    height: 36px;
+  }
+  .modeBar {
+    margin-top: 18px;
+    padding-bottom: 6px;
+  }
+  .modes {
+    gap: 14px;
+  }
+  .modes button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .modes button[aria-pressed="true"]:after {
+    bottom: -7px;
+  }
+  .switcher button {
+    padding: 0 9px;
+    height: 30px;
+  }
+  .summary {
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .summaryText span,
+  .summaryText strong,
+  .filter {
+    font-size: 12px;
+  }
+  .segments {
+    gap: 3px;
+  }
+  .segments i {
+    height: 7px;
+  }
+  .filter {
+    padding: 4px;
+  }
+  .surface .cards article {
+    padding: 13px 14px;
+    border-radius: 19px;
+  }
+  .cards {
+    gap: 12px;
+  }
+  .cards .name strong {
+    font-size: 15px;
+  }
+  .surface .cards .name b {
+    width: 35px;
+    height: 35px;
+  }
+  .cards .name b svg {
+    width: 19px;
+  }
+  .surface .chart.bars {
+    gap: 5px;
+  }
+  .surface .cards .chart {
+    margin-top: 12px;
+  }
+  .surface .circle {
+    width: 34px;
+    height: 34px;
+  }
+  .cards .top {
+    min-height: 40px;
+  }
+  .cards footer {
+    margin-top: 7px;
+  }
+  .surface .cards .metrics {
+    font-size: 11px;
+  }
+  .subline {
+    font-size: 11px;
+  }
+  .report nav button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .report p,
+  .report header span {
+    font-size: 12px;
+  }
+  .towers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 2px;
+  }
+  .towers button {
+    min-width: 0;
+    gap: 6px;
+  }
+  .track {
+    height: 104px;
+    width: 54px;
+  }
+  .towers strong {
+    font-size: 18px;
+  }
+  .records > div,
+  .records > button {
+    grid-template-columns: minmax(0, 2fr) 1fr 0.75fr 1.1fr;
+    padding-inline: 0;
+    font-size: 12px;
+  }
+  .records span:first-child {
+    gap: 5px;
+  }
+  .records > div {
+    font-size: 11px;
+  }
+  .surface dialog {
+    padding: 16px;
+  }
+  .editor header {
+    bottom: -16px;
+    margin-bottom: -16px;
+  }
+}
+@media (max-width: 380px) {
+  .brand img {
+    width: 60px;
+  }
+  .brand h1 {
+    font-size: 22px;
+  }
+  .stamp {
+    font-size: 10px;
+  }
+  .surface .cards article {
+    padding: 12px;
+  }
+  .surface .cards .name b {
+    width: 32px;
+    height: 32px;
+  }
+  .surface .cards .name strong {
+    font-size: 14px;
+  }
+  .surface .rows .name strong {
+    font-size: 14px;
+  }
+  .modes {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand img {
+    animation: stride 0.55s var(--ease);
+  }
+  @keyframes stride {
+    0% {
+      transform: translate(-5px, 2px) rotate(-5deg);
+    }
+    40% {
+      transform: translate(2px, -6px) rotate(4deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  .segments i {
+    transition: background 0.26s;
+  }
+  .track i {
+    animation: rise 0.5s var(--ease) var(--delay) backwards;
+  }
+  .report {
+    animation: enter 0.32s var(--ease);
+  }
+  .iconPreview b {
+    animation: stamp 0.35s var(--ease);
+  }
+  .circle:not(.checked) svg {
+    animation: none;
+  }
+  .circle:hover svg {
+    opacity: 1 !important;
+  }
+}
+.cards .name > div {
+  container-type: inline-size;
+  flex: 1;
+}
+.cards .metrics {
+  white-space: nowrap;
+}
+.totalCount em {
+  margin-left: 8px;
+}
+.surface .weeks button.hit {
+  background: #6745b6;
+}
+.surface .chart:not(.line) .current {
+  outline-offset: 0;
+}
+.surface .circle:not(.checked) svg {
+  opacity: 0.48;
+}
+.editor .iconPreview strong {
+  font-size: 17px;
+}
+.editor input::placeholder,
+.editor textarea::placeholder {
+  color: var(--muted);
+}
+@container (max-width:195px) {
+  .surface .cards .metrics .totalCount {
+    display: none;
+  }
+  .surface .cards .name .metrics {
+    display: block;
+    font-size: 12px;
+  }
+  .surface .cards .metrics svg {
+    display: inline;
+  }
+}
+@container (max-width:118px) {
+  .surface .cards .metrics svg {
+    display: none;
+  }
+  .surface .cards .name .metrics {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .actions button:not(.primary) {
+    width: 27px;
+  }
+  .mast .primary {
+    width: 32px;
+    height: 32px;
+  }
+  .brand img {
+    width: 52px;
+  }
+  .surface .cards .top .name strong {
+    font-size: 14px;
+  }
+  .surface .cards .name {
+    gap: 6px;
+  }
+  .surface main {
+    padding-inline: 10px;
+  }
+  .surface .cards .name b {
+    width: 30px;
+    height: 32px;
+  }
+  .surface .cards .top .action:not(.circle) {
+    width: 32px;
+    padding: 0;
+  }
+  .surface .cards .top .action:not(.circle) span {
+    display: none;
+  }
+  .surface .cards .stepper {
+    padding: 2px;
+  }
+  .surface .cards .name .metrics {
+    font-size: 10px;
+  }
+}
+/* Dates run left to right, wrapping after 26 days. */
+.surface .cards article .chart.map {
+  grid-template: repeat(7, auto) / repeat(26, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: clamp(2px, 0.3vw, 4px);
+  height: auto;
+  align-self: start;
+}
+.surface .rows article .chart.week {
+  height: auto;
+  max-width: 264px;
+  justify-self: center;
+}
+.surface article .chart:is(.map, .week) button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  align-self: start;
+  border-radius: 24%;
+}
+/* Leave room to scroll the last card above mobile bottom controls. */
+@media (max-width: 620px) {
+  .surface main {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 620px) {
+  .surface .stepper {
+    column-gap: clamp(6px, 2vw, 10px);
+  }
+  .surface .stepper button.amount {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+.surface .name .grip {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.grip svg {
+  pointer-events: none;
+}
+.surface .sorting article {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition: none;
+  animation: none;
+  transform: none;
+  user-select: none;
+  position: relative;
+}
+.surface .sorting article.lifted {
+  z-index: 10;
+  outline: 2px solid var(--accent);
+  box-shadow: 0 10px 26px #0002;
+  opacity: 0.94;
+}
+.surface .sorting .grip {
+  cursor: grabbing;
+}

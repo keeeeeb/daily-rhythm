@@ -1,0 +1,50 @@
+# Daily Rhythm
+
+A habit tracker and daily journal built as a Notion custom block. Check off a day, log a quantity, or open a dated Notion page to write. The app stores your data in two databases in **your own workspace**.
+
+## Install with Notion AI
+
+1. On a private Notion page, start a new custom block. You need access to Notion Workers and custom blocks.
+2. Copy this repository’s GitHub URL into the prompt below. If your agent cannot fetch GitHub, use **Code → Download ZIP**, attach the ZIP, and replace the URL with “the attached ZIP”.
+3. Paste the prompt into the block setup chat. Keep the target block mention that Notion adds.
+
+```text
+Install Daily Rhythm from [PASTE GITHUB REPOSITORY URL HERE] as a working Notion custom block in my workspace. Use the supplied target block. If there is no target, ask me where to put it before deploying.
+
+Check Workers and custom block availability and follow the current Notion SDK setup instructions. Inspect the source before running it. Use the actual React UI, styles, icons, mascot, and Worker manifest from the repo. Do not replace the app with a table, embed, or mockup. If you cannot access the source, ask me for the ZIP.
+
+Create a fresh Worker project with its own deployment identity. In a private backend page, create Habits and Journal using the exact property names and types in src/index.ts. Bind the dailyPractice capability’s habits and journal keys to those new data sources. Do not publish pages, grant workspace access, or connect to an existing journal without asking me. If resuming a partial installation, reuse the resources you already created for this installation instead of duplicating them.
+
+Seed only the five starter habits in the README, with empty history. Keep Journal empty. The journal card is built in: never add a journal habit row or an Entry property. Reopen the page for the selected local date if it exists; write in the page body.
+
+Run type checks and preview both layouts at phone and desktop widths. Deploy, place the block in the requested target, and verify both bindings and privacy. Test check-in and undo, counters, long-press icon reordering, and opening the same journal date twice. Use only disposable records for write tests. Report what you actually verified, anything still requiring my action, and link the block and both databases.
+```
+
+## Starter habits
+
+Set `History` to the text `{}`, `Hidden` to unchecked, and leave `Description` empty. Blank cells below are empty text. Do not import personal history.
+
+| Name | Icon | Color | Goal | Unit | Chart | Position |
+| --- | --- | --- | ---: | --- | --- | ---: |
+| Morning workout | dumbbell | orange | 1 | | | 0 |
+| Reading | book-open | green | 20 | pages | bar | 1 |
+| Drink water | droplets | blue | 8 | glasses | line | 2 |
+| Meditation | flower-2 | pink | 1 | | | 3 |
+| Guitar practice | guitar | yellow | 1 | | | 4 |
+
+## Using the tracker
+
+- **Today:** Tap a square to toggle a day. Dates run left to right. Use −/+ for quantities or select the number to enter an exact amount.
+- **Organize:** Hold an icon briefly and drag. Keyboard: focus a habit name and press Alt + ↑ or ↓. Select the name to see its calendar and streaks.
+- **Journal:** Select a numbered day or **Write entry**. Write in the Notion page itself. There is no automatic recording or Meeting Notes template in this release.
+- **Insights:** Compare the last 7, 30, or 90 days. Rates use the full selected period, including days before a habit was created.
+
+## Development
+
+The [Worker manifest](src/index.ts) defines the database contract and grants. The [React client](blocks/hello-world/src/index.tsx) uses the Notion host bridge, not a standalone web API. Use a compatible Node version (see `package.json`), pnpm, and the Notion CLI. Install with `pnpm install --frozen-lockfile`, run `pnpm check`, then use `ntn workers customblocks dev` for a local preview. The preview uses local data, not production records. Create your own Worker link on first deployment. Never commit `workers.json`, credentials, or local data.
+
+**Privacy and limits:** Anyone with backend access may see the same journal pages and habit history. Position changes are shared. Journal activity uses the page edit timestamp as a proxy, not a body-content check: title edits can count and immediate edits can be missed. The date lookup is not an atomic uniqueness constraint across simultaneous clients. Each source is limited to 999 rows in this version.
+
+## Credits
+
+Bundled [Lucide](https://github.com/lucide-icons/lucide) icons and [Motion](https://github.com/motiondivision/motion) animation patterns: see [LUCIDE-LICENSE](LUCIDE-LICENSE) and [MOTION-LICENSE](MOTION-LICENSE).
